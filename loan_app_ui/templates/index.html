@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Loan Approval Prediction</h2>
+
+<form action="/predict-ui" method="post">
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>Income</label>
+<input type="number" name="income" required>
+
+<label>Credit Score</label>
+<input type="number" name="credit_score" required>
+
+<button type="submit">Predict Loan</button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+Result: {{ prediction }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
